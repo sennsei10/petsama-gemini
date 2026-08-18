@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sama Journal — Chronicles of Devotion</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sama: {
+                            terracotta: '#E07A5F',
+                            sage: '#81B29A',
+                            obsidian: '#0D1111',
+                            oat: '#FAF8F5',
+                            royal: '#3D405B',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #0D1111;
+        }
+    </style>
+</head>
+<body class="selection:bg-sama-terracotta selection:text-white overflow-x-hidden antialiased">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-sama-oat/90 border-b border-sama-royal/10 px-6 py-4 md:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-sama-terracotta rounded-2xl flex items-center justify-center text-white shadow-lg shadow-sama-terracotta/20">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <span class="font-serif text-2xl font-bold tracking-tight text-sama-obsidian">
+                    Pet<span class="text-sama-terracotta">Sama</span>
+                </span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-sama-royal">
+                <a href="index.html" class="hover:text-sama-terracotta transition-colors">Home</a>
+                <a href="lounge.html" class="hover:text-sama-terracotta transition-colors">The Lounge</a>
+                <a href="journal.html" class="text-sama-terracotta font-semibold relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-sama-terracotta">Daily Journal</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="lounge.html" class="bg-sama-obsidian hover:bg-sama-terracotta text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300">
+                    Enter Lounge
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-6 py-16">
+        <div class="space-y-6 text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs font-semibold uppercase tracking-widest text-sama-terracotta bg-sama-terracotta/10 px-3.5 py-1.5 rounded-full">Chronicles & Milestones</span>
+            <h1 class="font-serif text-5xl md:text-6xl font-bold leading-tight">The Sama Journal</h1>
+            <p class="text-sama-royal/80 text-lg leading-relaxed">Documenting the quiet moments, premium nutrition logs, and grand adventures of our loyal companion royalty.</p>
+        </div>
+
+        <!-- Editorial Journal Grid -->
+        <div class="space-y-12">
+            <!-- Article 1 -->
+            <article class="bg-white border border-sama-royal/10 rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-sama-royal/5 grid grid-cols-1 md:grid-cols-12 gap-8 items-center hover:border-sama-terracotta transition-all duration-300">
+                <div class="md:col-span-4 h-64 rounded-2xl overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Ragdoll Cat">
+                    <span class="absolute top-4 left-4 bg-sama-obsidian text-white text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider">Nutrition</span>
+                </div>
+                <div class="md:col-span-8 space-y-4">
+                    <p class="text-xs font-semibold text-sama-royal/60">October 19, 2024 • Written by Emily Watson</p>
+                    <h2 class="font-serif text-3xl font-semibold text-sama-obsidian hover:text-sama-terracotta transition-colors">
+                        <a href="#">The Organic Wagyu Feast Experiment</a>
+                    </h2>
+                    <p class="text-sm text-sama-royal/80 leading-relaxed">
+                        Today we introduced an organic pasture-raised Wagyu beef recipe into Sama Yuki’s diet tracker. Results showed a remarkable 12% improvement in post-meal energy retention and vitality. Read the full recipe and digest profile insights here.
+                    </p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <a href="#" class="text-sama-terracotta font-medium text-sm flex items-center gap-1.5 hover:underline">
+                            Read Recipe Log <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="bg-white border border-sama-royal/10 rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-sama-royal/5 grid grid-cols-1 md:grid-cols-12 gap-8 items-center hover:border-sama-sage transition-all duration-300">
+                <div class="md:col-span-4 h-64 rounded-2xl overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Golden Retriever">
+                    <span class="absolute top-4 left-4 bg-sama-obsidian text-white text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider">Mindfulness</span>
+                </div>
+                <div class="md:col-span-8 space-y-4">
+                    <p class="text-xs font-semibold text-sama-royal/60">October 15, 2024 • Written by Jonathan Miller</p>
+                    <h2 class="font-serif text-3xl font-semibold text-sama-obsidian hover:text-sama-sage transition-colors">
+                        <a href="#">Optimal Canine Morning Enrichment</a>
+                    </h2>
+                    <p class="text-sm text-sama-royal/80 leading-relaxed">
+                        How active cognitive engagement in the first 45 minutes of dawn shapes social behavior and playfulness. We map the ideal morning routines for Sama Oliver to optimize long-term cognitive sharpess.
+                    </p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <a href="#" class="text-sama-sage font-medium text-sm flex items-center gap-1.5 hover:underline">
+                            Explore Activity Map <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-sama-oat border-t border-sama-royal/10 py-12 px-6 md:px-12 text-sama-royal">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+            <p>© 2024 PetSama Lounge. Crafted with artistic dedication.</p>
+            <div class="flex gap-6">
+                <a href="index.html" class="hover:underline">Home</a>
+                <a href="lounge.html" class="hover:underline">Lounge</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
