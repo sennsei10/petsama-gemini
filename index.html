@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetSama — Premium Pet Club & Wellness Lounge</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sama: {
+                            terracotta: '#E07A5F',
+                            sage: '#81B29A',
+                            obsidian: '#0D1111',
+                            oat: '#FAF8F5',
+                            royal: '#3D405B',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #0D1111;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #E07A5F 0%, #3D405B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="selection:bg-sama-terracotta selection:text-white overflow-x-hidden antialiased">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-sama-oat/90 border-b border-sama-royal/10 px-6 py-4 md:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-sama-terracotta rounded-2xl flex items-center justify-center text-white shadow-lg shadow-sama-terracotta/20">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <span class="font-serif text-2xl font-bold tracking-tight text-sama-obsidian">
+                    Pet<span class="text-sama-terracotta">Sama</span>
+                </span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-sama-royal">
+                <a href="index.html" class="text-sama-terracotta font-semibold relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-sama-terracotta">Home</a>
+                <a href="lounge.html" class="hover:text-sama-terracotta transition-colors">The Lounge</a>
+                <a href="journal.html" class="hover:text-sama-terracotta transition-colors">Daily Journal</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="lounge.html" class="bg-sama-obsidian hover:bg-sama-terracotta text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 transform hover:-translate-y-0.5 shadow-md shadow-sama-obsidian/10">
+                    Enter Lounge
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
+            <!-- Hero Left Content -->
+            <div class="lg:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sama-terracotta/10 border border-sama-terracotta/20 text-xs font-semibold text-sama-terracotta uppercase tracking-wider">
+                    <i data-lucide="award" class="w-4 h-4 text-sama-terracotta"></i> Redefining Pet Hospitality
+                </div>
+
+                <h1 class="font-serif text-5xl md:text-7xl font-semibold leading-[1.1] text-sama-obsidian">
+                    Treating your pets like the <span class="underline decoration-sama-terracotta decoration-wavy underline-offset-8">royalty</span> they are.
+                </h1>
+
+                <p class="text-lg text-sama-royal/80 max-w-xl leading-relaxed">
+                    Welcome to the digital lounge where pet wellness meets high-end art. Track daily health, design curated meal systems, and document their life with absolute aesthetic precision.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="lounge.html" class="bg-sama-terracotta hover:bg-sama-obsidian text-white px-8 py-4 rounded-2xl font-medium transition-all duration-300 flex items-center justify-center gap-3 group shadow-lg shadow-sama-terracotta/20">
+                        Launch Lounge App 
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                    <a href="journal.html" class="border-2 border-sama-royal/10 hover:border-sama-terracotta text-sama-obsidian px-8 py-4 rounded-2xl font-medium transition-all duration-300 flex items-center justify-center gap-2">
+                        Read the Journal
+                    </a>
+                </div>
+
+                <!-- Metrics -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-sama-royal/10">
+                    <div>
+                        <p class="font-serif text-4xl font-bold text-sama-terracotta">99.8%</p>
+                        <p class="text-xs text-sama-royal font-medium mt-1 uppercase tracking-wider">Care Satisfaction</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-4xl font-bold text-sama-obsidian">12k+</p>
+                        <p class="text-xs text-sama-royal font-medium mt-1 uppercase tracking-wider">Sama Members</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-4xl font-bold text-sama-sage">24/7</p>
+                        <p class="text-xs text-sama-royal font-medium mt-1 uppercase tracking-wider">Lounge Access</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right Visual (Aesthetic Card Collage) -->
+            <div class="lg:col-span-5 relative">
+                <div class="absolute inset-0 bg-gradient-to-tr from-sama-terracotta/10 to-sama-sage/10 rounded-[3rem] blur-3xl -z-10"></div>
+                
+                <div class="relative bg-white border border-sama-royal/10 rounded-[2.5rem] p-8 shadow-2xl shadow-sama-royal/5 space-y-6">
+                    <!-- Pet Showcase Image -->
+                    <div class="overflow-hidden rounded-2xl h-64 relative group">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=600" 
+                             alt="Shiba Inu" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="bg-sama-terracotta text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full">Sama Kintaro</span>
+                                <h3 class="text-white font-serif text-2xl font-bold mt-2">Active Royal Companion</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Micro Dashboard Info -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-sama-oat p-4 rounded-xl border border-sama-royal/5">
+                            <div class="flex items-center gap-2 text-sama-terracotta mb-2">
+                                <i data-lucide="heart" class="w-4 h-4 fill-sama-terracotta"></i>
+                                <span class="text-xs font-bold text-sama-royal">Vitality</span>
+                            </div>
+                            <p class="text-lg font-serif font-bold text-sama-obsidian">Perfect Harmony</p>
+                        </div>
+                        <div class="bg-sama-oat p-4 rounded-xl border border-sama-royal/5">
+                            <div class="flex items-center gap-2 text-sama-sage mb-2">
+                                <i data-lucide="activity" class="w-4 h-4"></i>
+                                <span class="text-xs font-bold text-sama-royal">Hydration</span>
+                            </div>
+                            <p class="text-lg font-serif font-bold text-sama-obsidian">94% Daily</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Curated Philosophy Section -->
+    <section class="bg-sama-obsidian text-sama-oat py-24 px-6 md:px-12 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-96 h-96 bg-sama-terracotta/10 rounded-full blur-3xl"></div>
+        <div class="absolute left-0 bottom-0 w-96 h-96 bg-sama-sage/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto space-y-16 relative">
+            <div class="max-w-2xl space-y-4">
+                <span class="text-xs font-semibold text-sama-sage uppercase tracking-widest">Designed Beyond Templates</span>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold">Uncompromising Quality for Your Devoted Companions</h2>
+                <p class="text-sama-oat/70 text-lg leading-relaxed">
+                    We reject sterile layouts. Our features are built with custom hand-carved microcopy and premium grid-alignments that let your pet’s personality shine.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-[#1A1F1F] p-8 rounded-[2rem] border border-white/5 space-y-6 group hover:border-sama-terracotta/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-sama-terracotta/20 flex items-center justify-center text-sama-terracotta group-hover:scale-110 transition-transform">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold">The Premium Journal</h3>
+                    <p class="text-sm text-sama-oat/70 leading-relaxed">
+                        Log meals, medications, mood fluctuations, and milestones inside an elegant interactive layout built for true enthusiasts.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-[#1A1F1F] p-8 rounded-[2rem] border border-white/5 space-y-6 group hover:border-sama-sage/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-sama-sage/20 flex items-center justify-center text-sama-sage group-hover:scale-110 transition-transform">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold">Interactive Metrics</h3>
+                    <p class="text-sm text-sama-oat/70 leading-relaxed">
+                        Beautiful real-time activity and caloric visualization cards. Watch trends adapt with precision without complex setup interfaces.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-[#1A1F1F] p-8 rounded-[2rem] border border-white/5 space-y-6 group hover:border-white/20 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold">Sama Secure Shield</h3>
+                    <p class="text-sm text-sama-oat/70 leading-relaxed">
+                        Enterprise-grade privacy protections mean your pet data remains strictly yours. No tracking, zero public model training.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-sama-oat border-t border-sama-royal/10 py-16 px-6 md:px-12 text-sama-royal">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div class="space-y-4 col-span-1 md:col-span-2">
+                <span class="font-serif text-2xl font-bold tracking-tight text-sama-obsidian">
+                    Pet<span class="text-sama-terracotta">Sama</span>
+                </span>
+                <p class="text-sm max-w-sm leading-relaxed">
+                    Elevating pet care tracking to an art form. Inspired by minimalism, built for ultimate devotion.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-xs text-sama-obsidian uppercase tracking-wider mb-4">The System</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="lounge.html" class="hover:text-sama-terracotta transition-colors">Lounge App</a></li>
+                    <li><a href="journal.html" class="hover:text-sama-terracotta transition-colors">Daily Journal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-xs text-sama-obsidian uppercase tracking-wider mb-4">Connect</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-sama-terracotta transition-colors">Twitter / X</a></li>
+                    <li><a href="#" class="hover:text-sama-terracotta transition-colors">Vercel Deployment</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-12 mt-12 border-t border-sama-royal/10 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+            <p>© 2024 PetSama Lounge. Crafted with artistic dedication.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:underline">Privacy Policy</a>
+                <a href="#" class="hover:underline">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
