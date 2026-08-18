@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sama Lounge — Interactive Companion Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sama: {
+                            terracotta: '#E07A5F',
+                            sage: '#81B29A',
+                            obsidian: '#0D1111',
+                            oat: '#FAF8F5',
+                            royal: '#3D405B',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #0D1111;
+        }
+    </style>
+</head>
+<body class="selection:bg-sama-terracotta selection:text-white overflow-x-hidden antialiased">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-sama-oat/90 border-b border-sama-royal/10 px-6 py-4 md:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-sama-terracotta rounded-2xl flex items-center justify-center text-white shadow-lg shadow-sama-terracotta/20">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <span class="font-serif text-2xl font-bold tracking-tight text-sama-obsidian">
+                    Pet<span class="text-sama-terracotta">Sama</span>
+                </span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-sama-royal">
+                <a href="index.html" class="hover:text-sama-terracotta transition-colors">Home</a>
+                <a href="lounge.html" class="text-sama-terracotta font-semibold relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-sama-terracotta">The Lounge</a>
+                <a href="journal.html" class="hover:text-sama-terracotta transition-colors">Daily Journal</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-sama-sage flex items-center gap-1.5 bg-sama-sage/10 px-3 py-1 rounded-full border border-sama-sage/20">
+                    <span class="w-2 h-2 rounded-full bg-sama-sage animate-pulse"></span> App Online
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Layout -->
+    <main class="max-w-7xl mx-auto px-6 md:px-12 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- Left Sidebar - Companion Selector -->
+            <aside class="lg:col-span-4 bg-white border border-sama-royal/10 rounded-[2.5rem] p-6 shadow-xl shadow-sama-royal/5 space-y-6">
+                <div class="flex items-center justify-between border-b border-sama-royal/10 pb-4">
+                    <h2 class="font-serif text-xl font-bold text-sama-obsidian">Your Companions</h2>
+                    <span class="text-xs font-bold text-sama-terracotta uppercase">3 Registered</span>
+                </div>
+
+                <!-- Pet Selector List -->
+                <div class="space-y-3" id="pet-buttons-container">
+                    <!-- Dynamic JavaScript will populate this, static fallback included -->
+                    <button onclick="selectPet(0)" id="pet-btn-0" class="w-full flex items-center gap-4 p-4 rounded-2xl border text-left transition-all duration-300 bg-sama-obsidian text-white border-transparent">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=200" class="w-12 h-12 rounded-xl object-cover" alt="Sama Kintaro">
+                        <div>
+                            <h4 class="font-bold text-sm font-serif">Sama Kintaro</h4>
+                            <p class="text-xs opacity-80">Shiba Inu • 2 Years</p>
+                        </div>
+                    </button>
+                    <button onclick="selectPet(1)" id="pet-btn-1" class="w-full flex items-center gap-4 p-4 rounded-2xl border text-left transition-all duration-300 bg-sama-oat hover:border-sama-terracotta text-sama-obsidian border-sama-royal/10">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=200" class="w-12 h-12 rounded-xl object-cover" alt="Sama Yuki">
+                        <div>
+                            <h4 class="font-bold text-sm font-serif">Sama Yuki</h4>
+                            <p class="text-xs text-sama-royal/70">Ragdoll Cat • 1 Year</p>
+                        </div>
+                    </button>
+                    <button onclick="selectPet(2)" id="pet-btn-2" class="w-full flex items-center gap-4 p-4 rounded-2xl border text-left transition-all duration-300 bg-sama-oat hover:border-sama-terracotta text-sama-obsidian border-sama-royal/10">
+                        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=200" class="w-12 h-12 rounded-xl object-cover" alt="Sama Oliver">
+                        <div>
+                            <h4 class="font-bold text-sm font-serif">Sama Oliver</h4>
+                            <p class="text-xs text-sama-royal/70">Golden Retriever • 4 Years</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Add Companion Quick Action -->
+                <button onclick="alert('Register Companion Portal is under final royal polishing!')" class="w-full py-4 border-2 border-dashed border-sama-royal/20 hover:border-sama-terracotta rounded-2xl flex items-center justify-center gap-2 text-sama-royal hover:text-sama-terracotta font-medium transition-colors text-sm">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Add New Companion
+                </button>
+            </aside>
+
+            <!-- Right Area - Dynamic Dashboard Content -->
+            <section class="lg:col-span-8 space-y-8">
+                <!-- Companion Highlight Card -->
+                <div class="bg-white border border-sama-royal/10 rounded-[3rem] p-8 shadow-xl shadow-sama-royal/5 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4 h-48 rounded-2xl overflow-hidden shadow-md">
+                        <img id="active-pet-image" src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Companion">
+                    </div>
+                    <div class="md:col-span-8 space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span id="active-pet-badge" class="bg-sama-terracotta/10 text-sama-terracotta border border-sama-terracotta/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">👑 Royal Tier</span>
+                            <span class="text-xs text-sama-royal/60 flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-sama-sage"></i> Premium Insured</span>
+                        </div>
+                        <h2 id="active-pet-name" class="font-serif text-4xl font-bold text-sama-obsidian">Sama Kintaro</h2>
+                        <p id="active-pet-status" class="text-sm text-sama-royal/80 leading-relaxed">Active, energetic, and highly playful. Consistently meets cognitive and physical enrichment benchmarks.</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 border-t border-sama-royal/10 pt-4">
+                            <div>
+                                <span class="text-[10px] text-sama-royal uppercase tracking-wider font-bold">Breed / Age</span>
+                                <p id="active-pet-sub-details" class="font-serif font-bold text-sama-obsidian text-lg">Shiba Inu • 2 Years</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-sama-royal uppercase tracking-wider font-bold">Next Royal Checkup</span>
+                                <p id="active-pet-checkup" class="font-serif font-bold text-sama-terracotta text-lg">Oct 24, 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Health Metrics Matrix -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-sama-royal/10 rounded-3xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-sama-royal uppercase">Physical Vigor</span>
+                            <i data-lucide="heart" class="w-5 h-5 text-sama-terracotta fill-sama-terracotta"></i>
+                        </div>
+                        <p class="text-3xl font-serif font-bold text-sama-obsidian" id="active-metric-vigor">94%</p>
+                        <p class="text-xs text-sama-royal/60 mt-2">Optimal wellness condition</p>
+                    </div>
+
+                    <div class="bg-white border border-sama-royal/10 rounded-3xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-sama-royal uppercase">Mind State</span>
+                            <i data-lucide="sparkles" class="w-5 h-5 text-sama-sage"></i>
+                        </div>
+                        <p class="text-3xl font-serif font-bold text-sama-obsidian text-sama-sage" id="active-metric-mind">Zen Calm</p>
+                        <p class="text-xs text-sama-royal/60 mt-2">High engagement feedback</p>
+                    </div>
+
+                    <div class="bg-white border border-sama-royal/10 rounded-3xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-sama-royal uppercase">Hydration Track</span>
+                            <i data-lucide="activity" class="w-5 h-5 text-sama-royal"></i>
+                        </div>
+                        <p class="text-3xl font-serif font-bold text-sama-obsidian animate-pulse" id="active-metric-hydration">92%</p>
+                        <p class="text-xs text-sama-royal/60 mt-2">Measured over last 24h</p>
+                    </div>
+                </div>
+
+                <!-- Custom Interactive Logger Form -->
+                <div class="bg-white border border-sama-royal/10 rounded-[2.5rem] p-8 shadow-xl shadow-sama-royal/5 space-y-6">
+                    <h3 class="font-serif text-2xl font-bold text-sama-obsidian flex items-center gap-2">
+                        <i data-lucide="compass" class="text-sama-terracotta w-6 h-6"></i> Record Daily Activity
+                    </h3>
+                    <p class="text-sm text-sama-royal/80">Log nourishment levels, metrics, or physical notes directly into your companion's private file.</p>
+                    
+                    <form onsubmit="handleLogSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-sama-royal uppercase tracking-wider mb-2">Incorporate Activity</label>
+                                <select class="w-full bg-sama-oat border border-sama-royal/10 p-3.5 rounded-xl text-sm focus:outline-none focus:border-sama-terracotta">
+                                    <option>👑 Royal Walk (High Activity)</option>
+                                    <option>🍵 Zen Sleep Lounge (Recovery)</option>
+                                    <option>🥩 Premium Feeding System</option>
+                                    <option>🩺 Veterinary Checkup</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-sama-royal uppercase tracking-wider mb-2">Logged Value</label>
+                                <input type="text" placeholder="e.g. 2.5km, Organic Beef Ribeye, Calm" class="w-full bg-sama-oat border border-sama-royal/10 p-3.5 rounded-xl text-sm focus:outline-none focus:border-sama-terracotta">
+                            </div>
+                        </div>
+                        <button type="submit" class="bg-sama-obsidian hover:bg-sama-terracotta text-white px-8 py-3.5 rounded-xl font-medium text-sm transition-all duration-300 w-full flex items-center justify-center gap-2">
+                            <i data-lucide="award" class="w-4 h-4"></i> Commit Entry to System
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-sama-oat border-t border-sama-royal/10 py-12 px-6 md:px-12 text-sama-royal">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+            <p>© 2024 PetSama Lounge. Crafted with artistic dedication.</p>
+            <div class="flex gap-6">
+                <a href="index.html" class="hover:underline">Home</a>
+                <a href="journal.html" class="hover:underline">Daily Journal</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Controller -->
+    <script>
+        // State management
+        const pets = [
+            {
+                name: "Sama Kintaro",
+                breed: "Shiba Inu",
+                age: "2 Years",
+                status: "Active, energetic, and highly playful. Consistently meets cognitive and physical enrichment benchmarks.",
+                avatar: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=400",
+                badge: "👑 Royal Tier",
+                vigor: "94%",
+                mind: "Zen Calm",
+                hydration: "92%",
+                checkup: "Oct 24, 2024"
+            },
+            {
+                name: "Sama Yuki",
+                breed: "Ragdoll Cat",
+                age: "1 Year",
+                status: "Serene, tranquil, and affectionate. Prefers low-impact visual stimuli and elevated resting platforms.",
+                avatar: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=400",
+                badge: "✨ Dreamer",
+                vigor: "88%",
+                mind: "Ethereal",
+                hydration: "90%",
+                checkup: "Nov 02, 2024"
+            },
+            {
+                name: "Sama Oliver",
+                breed: "Golden Retriever",
+                age: "4 Years",
+                status: "Attentive, loyal, and extraordinarily smart. Responsive to premium cognitive guidance and retrieve systems.",
+                avatar: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=400",
+                badge: "🛡️ Guardian",
+                vigor: "97%",
+                mind: "Loyal & Focused",
+                hydration: "95%",
+                checkup: "Oct 29, 2024"
+            }
+        ];
+
+        function selectPet(index) {
+            const pet = pets[index];
+            
+            // Update Text Nodes
+            document.getElementById('active-pet-name').innerText = pet.name;
+            document.getElementById('active-pet-status').innerText = pet.status;
+            document.getElementById('active-pet-sub-details').innerText = `${pet.breed} • ${pet.age}`;
+            document.getElementById('active-pet-checkup').innerText = pet.checkup;
+            document.getElementById('active-metric-vigor').innerText = pet.vigor;
+            document.getElementById('active-metric-mind').innerText = pet.mind;
+            document.getElementById('active-metric-hydration').innerText = pet.hydration;
+            document.getElementById('active-pet-badge').innerText = pet.badge;
+            document.getElementById('active-pet-image').src = pet.avatar;
+
+            // Re-apply focus styles on buttons
+            for (let i = 0; i < pets.length; i++) {
+                const btn = document.getElementById(`pet-btn-${i}`);
+                if (i === index) {
+                    btn.className = "w-full flex items-center gap-4 p-4 rounded-2xl border text-left transition-all duration-300 bg-sama-obsidian text-white border-transparent";
+                    btn.querySelector('p').className = "text-xs opacity-80";
+                } else {
+                    btn.className = "w-full flex items-center gap-4 p-4 rounded-2xl border text-left transition-all duration-300 bg-sama-oat hover:border-sama-terracotta text-sama-obsidian border-sama-royal/10";
+                    btn.querySelector('p').className = "text-xs text-sama-royal/70";
+                }
+            }
+        }
+
+        function handleLogSubmit(event) {
+            event.preventDefault();
+            alert("Entry registered to the PetSama ledger! Check your browser's console for recorded payload details.");
+            console.log("Logged Event to Secured Ledger:", {
+                timestamp: new Date().toISOString(),
+                pet: document.getElementById('active-pet-name').innerText
+            });
+        }
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
